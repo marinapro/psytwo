@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наталья Конюхова — Психолог, АСТ-терапевт</title>
+    <meta name="description" content="Психологическое консультирование и психотерапия онлайн и оффлайн. АСТ-терапия, работа с тревогой, выгоранием и отношениями.">
+
+    <!-- Favicon: leaf emoji, matches the brand's calm/grounded visual mark -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+
+    <!-- Security headers that can be set via <meta> (full set should also be set at the server/CDN level — see README) -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://secure.wayforpay.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://secure.wayforpay.com; connect-src 'self'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* === Brand palette (BrandingStyleGuide.pdf) === */
+            --paper: #FAF8F4;
+            /* Warm White — фон · воздух */
+            --ink: #2D4A3E;
+            /* Deep Green — основной · доверие */
+            --terracotta: #C4714A;
+            /* акцент · энергия */
+            --rose: #C9A89A;
+            /* Dusty Rose — мягкость · тепло */
+            --sage: #8A9B8E;
+            /* детали · баланс */
+            --gold: #B8955A;
+            /* Gold — премиум · детали */
+            --muted: #5E6E64;
+            /* derived: muted ink for body copy */
+            --paper-alt: #F1ECE3;
+            /* derived: slightly deeper warm surface */
+
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'DM Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--paper);
+            color: var(--ink);
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--terracotta);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* LANGUAGE SWITCHER */
+        .lang-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--ink);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 10px 40px;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 4px 12px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: var(--terracotta);
+            border-color: var(--terracotta);
+            color: white;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 37px;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 248, 244, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 168, 154, 0.25);
+            transition: all 0.3s;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--terracotta);
+        }
+
+        .nav-cta {
+            background: var(--terracotta);
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 2px;
+            transition: background 0.3s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--ink);
+            color: white;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            padding-top: 120px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 168, 154, 0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-text {
+            padding: 80px 60px 80px 80px;
+            animation: fadeUp 1s ease both;
+        }
+
+        .hero-tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(52px, 6vw, 80px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--terracotta);
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--muted);
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .hero-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--muted);
+            max-width: 440px;
+            margin-bottom: 48px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--terracotta);
+            color: white;
+            padding: 16px 36px;
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .btn-primary:hover {
+            background: var(--ink);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-outline {
+            background: none;
+            color: var(--ink);
+            padding: 16px 36px;
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid var(--ink);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .btn-outline:hover {
+            background: var(--ink);
+            color: white;
+        }
+
+        .hero-image {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1.2s ease both 0.3s;
+        }
+
+        .hero-photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, var(--sage) 0%, var(--rose) 55%, var(--paper-alt) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+            gap: 16px;
+        }
+
+        .photo-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .photo-label {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-style: italic;
+            color: var(--muted);
+            text-align: center;
+            padding: 0 40px;
+        }
+
+        /* STATS BAR */
+        .stats {
+            background: var(--ink);
+            padding: 40px 80px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--rose);
+            display: block;
+        }
+
+        .stat-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 80px;
+        }
+
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 4vw, 56px);
+            font-weight: 300;
+            line-height: 1.2;
+            color: var(--ink);
+            margin-bottom: 24px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--terracotta);
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--muted);
+            max-width: 600px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: var(--paper-alt);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+            margin-top: 60px;
+        }
+
+        .about-text p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .highlight-item {
+            padding: 28px;
+            background: var(--paper);
+            border-left: 3px solid var(--rose);
+            border-radius: 0 8px 8px 0;
+            transition: transform 0.3s;
+        }
+
+        .highlight-item:hover {
+            transform: translateX(4px);
+        }
+
+        .highlight-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .highlight-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .highlight-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        /* SERVICES */
+        .services {
+            background: var(--paper);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: var(--paper-alt);
+            padding: 48px 36px;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(201, 168, 154, 0.25);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--terracotta);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(45, 74, 62, 0.1);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .service-name {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .service-desc {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .service-details {
+            list-style: none;
+            margin-bottom: 8px;
+        }
+
+        .service-details li {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--muted);
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(201, 168, 154, 0.2);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .service-details li span {
+            color: var(--ink);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            background: var(--ink);
+        }
+
+        .testimonials .section-tag {
+            color: var(--rose);
+        }
+
+        .testimonials .section-title {
+            color: white;
+        }
+
+        .testimonials .section-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
+            padding: 36px;
+        }
+
+        .testimonial-quote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 19px;
+            line-height: 1.5;
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .testimonial-name {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--rose);
+            text-transform: uppercase;
+        }
+
+        /* PRICING */
+        .pricing {
+            background: var(--paper-alt);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+            max-width: 900px;
+        }
+
+        .price-card {
+            background: var(--paper);
+            border: 1px solid rgba(201, 168, 154, 0.3);
+            border-radius: 6px;
+            padding: 44px;
+            position: relative;
+        }
+
+        .price-card.featured {
+            border-color: var(--gold);
+        }
+
+        .price-card.featured::after {
+            content: attr(data-badge);
+            position: absolute;
+            top: -13px;
+            right: 32px;
+            background: var(--gold);
+            color: white;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+        }
+
+        .price-name {
+            font-family: var(--font-display);
+            font-size: 24px;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .price-value {
+            font-family: var(--font-display);
+            font-size: 44px;
+            font-weight: 300;
+            color: var(--terracotta);
+            margin: 16px 0 4px;
+        }
+
+        .price-value small {
+            font-size: 14px;
+            font-family: var(--font-body);
+            color: var(--muted);
+        }
+
+        .price-note {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .price-list {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .price-list li {
+            font-size: 14px;
+            color: var(--muted);
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(201, 168, 154, 0.2);
+            display: flex;
+            gap: 10px;
+        }
+
+        .price-list li::before {
+            content: '✓';
+            color: var(--sage);
+        }
+
+        .pricing-legal {
+            margin-top: 32px;
+            font-size: 13px;
+            color: var(--muted);
+            max-width: 700px;
+            line-height: 1.7;
+        }
+
+        .pricing-legal a {
+            color: var(--terracotta);
+        }
+
+        /* HOW IT WORKS */
+        .process {
+            background: var(--ink);
+        }
+
+        .process .section-tag {
+            color: var(--rose);
+        }
+
+        .process .section-title {
+            color: white;
+        }
+
+        .process .section-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 80px;
+            right: 80px;
+            height: 1px;
+            background: rgba(201, 168, 154, 0.3);
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-num {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--terracotta);
+            color: white;
+            font-family: var(--font-display);
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .step-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 500;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .step-text {
+            font-size: 13px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* WHAT I WORK WITH */
+        .specializations {
+            background: var(--paper);
+        }
+
+        .spec-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .spec-group-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            color: var(--ink);
+        }
+
+        .spec-group-title.no {
+            color: var(--muted);
+        }
+
+        .spec-list {
+            list-style: none;
+        }
+
+        .spec-list li {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(45, 74, 62, 0.1);
+            font-size: 15px;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .spec-list li::before {
+            content: '✓';
+            color: var(--sage);
+            font-size: 14px;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .spec-list.no-list li {
+            color: var(--muted);
+        }
+
+        .spec-list.no-list li::before {
+            content: '—';
+            color: var(--rose);
+        }
+
+        /* CONSENT */
+        .consent {
+            background: var(--paper-alt);
+        }
+
+        .consent-box {
+            background: var(--paper);
+            border: 1px solid rgba(201, 168, 154, 0.3);
+            border-radius: 8px;
+            padding: 60px;
+            margin-top: 48px;
+            max-height: 400px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .consent-box::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .consent-box::-webkit-scrollbar-track {
+            background: var(--paper-alt);
+        }
+
+        .consent-box::-webkit-scrollbar-thumb {
+            background: var(--rose);
+            border-radius: 2px;
+        }
+
+        .consent-section-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 32px 0 12px;
+        }
+
+        .consent-section-title:first-child {
+            margin-top: 0;
+        }
+
+        .consent-text {
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        /* BOOKING */
+        .booking {
+            background: var(--paper);
+        }
+
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+            margin-top: 60px;
+        }
+
+        .booking-info p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 32px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: var(--paper-alt);
+            border-radius: 4px;
+            text-decoration: none;
+            color: var(--ink);
+            border: 1px solid rgba(201, 168, 154, 0.25);
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--terracotta);
+            transform: translateX(4px);
+        }
+
+        .contact-link-icon {
+            font-size: 20px;
+        }
+
+        .contact-link-text {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .contact-link-val {
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--ink);
+        }
+
+        .form-container {
+            background: var(--paper-alt);
+            padding: 48px;
+            border-radius: 8px;
+            border: 1px solid rgba(201, 168, 154, 0.25);
+        }
+
+        .form-title {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(201, 168, 154, 0.4);
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 14px;
+            color: var(--ink);
+            background: var(--paper);
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            border-color: var(--terracotta);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-hint {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .form-error {
+            font-size: 12px;
+            color: var(--terracotta);
+            margin-top: 6px;
+            display: none;
+        }
+
+        .service-select-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .service-option {
+            padding: 16px;
+            border: 1px solid rgba(201, 168, 154, 0.4);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .service-option:hover,
+        .service-option.selected {
+            border-color: var(--terracotta);
+            background: rgba(196, 113, 74, 0.06);
+        }
+
+        .service-option-icon {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .service-option-name {
+            font-size: 13px;
+            color: var(--ink);
+            font-weight: 400;
+        }
+
+        .plan-select-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .plan-option {
+            padding: 14px;
+            border: 1px solid rgba(201, 168, 154, 0.4);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .plan-option:hover,
+        .plan-option.selected {
+            border-color: var(--gold);
+            background: rgba(184, 149, 90, 0.08);
+        }
+
+        .plan-option-name {
+            font-size: 13px;
+            color: var(--ink);
+        }
+
+        .plan-option-price {
+            font-family: var(--font-display);
+            font-size: 20px;
+            color: var(--terracotta);
+            margin-top: 4px;
+        }
+
+        .amount-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 18px 20px;
+            background: var(--paper);
+            border: 1px solid rgba(184, 149, 90, 0.4);
+            border-radius: 4px;
+            margin-bottom: 24px;
+        }
+
+        .amount-summary-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .amount-summary-value {
+            font-family: var(--font-display);
+            font-size: 28px;
+            color: var(--terracotta);
+        }
+
+        .consent-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .consent-check input {
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--terracotta);
+        }
+
+        .consent-check label {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        .consent-check a {
+            color: var(--terracotta);
+            text-decoration: none;
+        }
+
+        .payment-badges {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .form-success-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .form-success-title {
+            font-family: var(--font-display);
+            font-size: 28px;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .form-success-text {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* WAITLIST */
+        .waitlist-banner {
+            background: var(--rose);
+            padding: 40px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .waitlist-text {
+            color: white;
+        }
+
+        .waitlist-text h3 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 8px;
+        }
+
+        .waitlist-text p {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .btn-waitlist {
+            background: white;
+            color: var(--terracotta);
+            padding: 16px 36px;
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .btn-waitlist:hover {
+            background: var(--ink);
+            color: white;
+        }
+
+        /* FAQ */
+        .faq {
+            background: var(--paper-alt);
+        }
+
+        .faq-list {
+            margin-top: 60px;
+            max-width: 800px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(201, 168, 154, 0.3);
+            overflow: hidden;
+        }
+
+        .faq-q {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--ink);
+            transition: color 0.3s;
+            user-select: none;
+        }
+
+        .faq-q:hover {
+            color: var(--terracotta);
+        }
+
+        .faq-arrow {
+            font-size: 20px;
+            transition: transform 0.3s;
+            color: var(--rose);
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s;
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--muted);
+        }
+
+        .faq-item.open .faq-a {
+            max-height: 400px;
+            padding-bottom: 24px;
+        }
+
+        /* CRISIS */
+        .crisis {
+            background: var(--paper);
+            padding: 60px 80px;
+        }
+
+        .crisis-box {
+            background: var(--paper-alt);
+            border: 1px solid rgba(201, 168, 154, 0.3);
+            border-radius: 8px;
+            padding: 48px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .crisis-title {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--ink);
+            margin-bottom: 16px;
+        }
+
+        .crisis-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .crisis-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .crisis-line {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--paper);
+            border-radius: 4px;
+            font-size: 14px;
+            color: var(--ink);
+        }
+
+        .crisis-line-icon {
+            font-size: 20px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--ink);
+            padding: 60px 80px 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 300;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .footer-desc {
+            font-size: 13px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .footer-heading {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.55);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .footer-legal {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+            display: flex;
+            gap: 20px;
+        }
+
+        .policy-link {
+            color: rgba(255, 255, 255, 0.45);
+            text-decoration: none;
+        }
+
+        .policy-link:hover {
+            color: white;
+        }
+
+        /* PRIVACY MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(45, 74, 62, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--paper);
+            border-radius: 8px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 60px;
+        }
+
+        .modal h2 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            color: var(--ink);
+            margin-bottom: 24px;
+        }
+
+        .modal p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .modal-close {
+            display: block;
+            margin-top: 32px;
+            background: var(--terracotta);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-family: var(--font-body);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--paper-alt);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--rose);
+            border-radius: 3px;
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                padding: 16px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 60px 24px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text {
+                padding: 60px 24px;
+            }
+
+            .hero-image {
+                height: 50vh;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 40px 24px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+
+            .spec-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+
+            .service-select-grid,
+            .plan-select-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .waitlist-banner {
+                flex-direction: column;
+                padding: 40px 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            footer {
+                padding: 40px 24px;
+            }
+
+            .crisis {
+                padding: 60px 24px;
+            }
+
+            .modal {
+                padding: 32px;
+            }
+
+            .form-container {
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LANGUAGE BAR -->
+    <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" onclick="setLang('ua')">UA</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#home" class="nav-logo">Наталья Конюхова</a>
+        <ul class="nav-links">
+            <li><a href="#about" class="t" data-ru="Обо мне" data-ua="Про мене" data-en="About"></a></li>
+            <li><a href="#services" class="t" data-ru="Услуги" data-ua="Послуги" data-en="Services"></a></li>
+            <li><a href="#pricing" class="t" data-ru="Стоимость" data-ua="Вартість" data-en="Pricing"></a></li>
+            <li><a href="#testimonials" class="t" data-ru="Отзывы" data-ua="Відгуки" data-en="Reviews"></a></li>
+            <li><a href="#faq" class="t" data-ru="FAQ" data-ua="FAQ" data-en="FAQ"></a></li>
+            <li><a href="#booking" class="nav-cta t" data-ru="Записаться" data-ua="Записатись"
+                    data-en="Book a session"></a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <span class="hero-tag t" data-ru="Психолог · АСТ-терапевт · Конфликтолог"
+                data-ua="Психолог · АСТ-терапевт · Конфліктолог"
+                data-en="Psychologist · ACT Therapist · Conflict Specialist"></span>
+            <h1 class="hero-title">
+                <span class="t" data-ru="Наталья" data-ua="Наталія" data-en="Natalya"></span><br>
+                <em>Конюхова</em>
+            </h1>
+            <p class="hero-subtitle t" data-ru="Помогаю найти опору в себе" data-ua="Допомагаю знайти опору в собі"
+                data-en="Helping you find ground within yourself"></p>
+            <p class="hero-desc t"
+                data-ru="Я работаю с тревогой, эмоциональным выгоранием, сложными отношениями и жизненными переходами. Мой подход — АСТ-терапия, основанная на принятии и действии."
+                data-ua="Я працюю з тривогою, емоційним вигоранням, складними стосунками та життєвими переходами. Мій підхід — АСТ-терапія, заснована на прийнятті та дії."
+                data-en="I work with anxiety, burnout, difficult relationships and life transitions. My approach is ACT therapy, based on acceptance and committed action.">
+            </p>
+            <div class="hero-btns">
+                <a href="#booking" class="btn-primary t" data-ru="Записаться на сессию" data-ua="Записатись на сесію"
+                    data-en="Book a session"></a>
+                <a href="#about" class="btn-outline t" data-ru="Узнать обо мне" data-ua="Дізнатися про мене"
+                    data-en="Learn about me"></a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-photo-placeholder">
+                <div class="photo-icon">🌿</div>
+                <p class="photo-label t" data-ru="Здесь будет ваше фото" data-ua="Тут буде ваше фото"
+                    data-en="Your photo here"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat reveal">
+            <span class="stat-num">5+</span>
+            <span class="stat-label t" data-ru="лет практики" data-ua="років практики"
+                data-en="years of practice"></span>
+        </div>
+        <div class="stat reveal">
+            <span class="stat-num">5</span>
+            <span class="stat-label t" data-ru="лет личной терапии" data-ua="років особистої терапії"
+                data-en="years of personal therapy"></span>
+        </div>
+        <div class="stat reveal">
+            <span class="stat-num">55</span>
+            <span class="stat-label t" data-ru="минут — каждая сессия" data-ua="хвилин — кожна сесія"
+                data-en="minutes per session"></span>
+        </div>
+        <div class="stat reveal">
+            <span class="stat-num">∞</span>
+            <span class="stat-label t" data-ru="регулярные супервизии" data-ua="регулярні супервізії"
+                data-en="regular supervision"></span>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <span class="section-tag t" data-ru="Обо мне" data-ua="Про мене" data-en="About me"></span>
+        <h2 class="section-title t" data-ru="Психология — это <em>встреча</em> двух людей"
+            data-ua="Психологія — це <em>зустріч</em> двох людей"
+            data-en="Therapy is a <em>meeting</em> of two people">
+        </h2>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p class="t"
+                    data-ru="Меня зовут Наталья Конюхова. Я психолог, АСТ-терапевт и конфликтолог. В своей работе я создаю безопасное пространство, где можно быть честным с собой — без осуждения и спешки."
+                    data-ua="Мене звати Наталія Конюхова. Я психолог, АСТ-терапевт і конфліктолог. У своїй роботі я створюю безпечний простір, де можна бути чесним з собою — без осуду і поспіху."
+                    data-en="My name is Natalya Konyukhova. I am a psychologist, ACT therapist and conflict specialist. In my work I create a safe space where you can be honest with yourself — without judgment and rush.">
+                </p>
+                <p class="t"
+                    data-ru="АСТ-терапия (Acceptance and Commitment Therapy) помогает не бороться с трудными переживаниями, а учиться жить рядом с ними — двигаясь в сторону того, что по-настоящему важно."
+                    data-ua="АСТ-терапія (Acceptance and Commitment Therapy) допомагає не боротися зі складними переживаннями, а вчитися жити поруч з ними — рухаючись у напрямку того, що справді важливо."
+                    data-en="ACT therapy (Acceptance and Commitment Therapy) helps you not fight difficult feelings, but learn to live alongside them — moving toward what truly matters.">
+                </p>
+                <p class="t"
+                    data-ru="Я регулярно прохожу супервизии и интервизии, нахожусь в личной терапии уже 5 лет. Это позволяет мне оставаться ресурсным специалистом для каждого клиента."
+                    data-ua="Я регулярно проходжу супервізії та інтервізії, перебуваю в особистій терапії вже 5 років. Це дозволяє мені залишатися ресурсним фахівцем для кожного клієнта."
+                    data-en="I regularly attend supervision and intervision sessions and have been in personal therapy for 5 years. This allows me to remain a resourceful specialist for each client.">
+                </p>
+            </div>
+            <div class="about-highlights reveal">
+                <div class="highlight-item">
+                    <div class="highlight-icon">🎓</div>
+                    <div class="highlight-title t" data-ru="Образование и подход" data-ua="Освіта та підхід"
+                        data-en="Education & approach"></div>
+                    <div class="highlight-text t"
+                        data-ru="АСТ-терапия (Acceptance and Commitment Therapy). Конфликтология. Регулярные супервизии с опытными коллегами."
+                        data-ua="АСТ-терапія. Конфліктологія. Регулярні супервізії з досвідченими колегами."
+                        data-en="ACT therapy. Conflict resolution. Regular supervision with experienced colleagues.">
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🤝</div>
+                    <div class="highlight-title t" data-ru="Формат работы" data-ua="Формат роботи"
+                        data-en="Work format"></div>
+                    <div class="highlight-text t"
+                        data-ru="Онлайн и оффлайн. 55 минут, раз в неделю. Первые 2–3 сессии — диагностика и согласование целей."
+                        data-ua="Онлайн та офлайн. 55 хвилин, раз на тиждень. Перші 2–3 сесії — діагностика та узгодження цілей."
+                        data-en="Online and offline. 55 minutes, once a week. First 2–3 sessions — diagnosis and goal setting.">
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🔒</div>
+                    <div class="highlight-title t" data-ru="Конфиденциальность" data-ua="Конфіденційність"
+                        data-en="Confidentiality"></div>
+                    <div class="highlight-text t"
+                        data-ru="Полная конфиденциальность. Ваша личность и содержание сессий остаются между нами."
+                        data-ua="Повна конфіденційність. Ваша особистість і зміст сесій залишаються між нами."
+                        data-en="Full confidentiality. Your identity and session content remain between us.">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <span class="section-tag t" data-ru="Услуги" data-ua="Послуги" data-en="Services"></span>
+        <h2 class="section-title t" data-ru="Выберите <em>формат</em> работы" data-ua="Оберіть <em>формат</em> роботи"
+            data-en="Choose your <em>format</em>">
+        </h2>
+        <p class="section-subtitle t"
+            data-ru="Консультирование помогает решить конкретную задачу. Психотерапия — глубже изменить паттерны. Вместе мы выберем то, что подходит именно вам."
+            data-ua="Консультування допомагає вирішити конкретне завдання. Психотерапія — глибше змінити паттерни. Разом ми оберемо те, що підходить саме вам."
+            data-en="Counselling helps solve a specific issue. Therapy allows for deeper pattern change. Together we'll choose what fits you best.">
+        </p>
+        <div class="services-grid reveal">
+            <div class="service-card">
+                <div class="service-icon">🌱</div>
+                <h3 class="service-name t" data-ru="Психологическое консультирование"
+                    data-ua="Психологічне консультування" data-en="Psychological Counselling"></h3>
+                <p class="service-desc t"
+                    data-ru="Краткосрочная работа с конкретной жизненной трудностью. Осознаём ситуацию, ищем ресурсы и решения."
+                    data-ua="Короткострокова робота з конкретною життєвою труднощею. Усвідомлюємо ситуацію, шукаємо ресурси та рішення."
+                    data-en="Short-term work with a specific life difficulty. We explore the situation, find resources and solutions.">
+                </p>
+                <ul class="service-details">
+                    <li class="t" data-ru="Длительность" data-ua="Тривалість" data-en="Duration"><span>55
+                            мин</span></li>
+                    <li class="t" data-ru="Количество сессий" data-ua="Кількість сесій" data-en="Sessions"><span
+                            class="t" data-ru="~10 сессий" data-ua="~10 сесій" data-en="~10 sessions"></span></li>
+                    <li class="t" data-ru="Формат" data-ua="Формат" data-en="Format"><span class="t"
+                            data-ru="Онлайн / Оффлайн" data-ua="Онлайн / Офлайн"
+                            data-en="Online / Offline"></span></li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌊</div>
+                <h3 class="service-name t" data-ru="Психотерапия" data-ua="Психотерапія" data-en="Psychotherapy"></h3>
+                <p class="service-desc t"
+                    data-ru="Глубокая работа с устойчивыми паттернами — тревогой, депрессией, повторяющимися сценариями в жизни."
+                    data-ua="Глибока робота зі стійкими патернами — тривогою, депресією, повторюваними сценаріями в житті."
+                    data-en="Deep work with persistent patterns — anxiety, depression, repeating life scenarios.">
+                </p>
+                <ul class="service-details">
+                    <li class="t" data-ru="Длительность" data-ua="Тривалість" data-en="Duration"><span>55
+                            мин</span></li>
+                    <li class="t" data-ru="Периодичность" data-ua="Періодичність" data-en="Frequency"><span
+                            class="t" data-ru="1 раз в неделю" data-ua="1 раз на тиждень"
+                            data-en="Once a week"></span></li>
+                    <li class="t" data-ru="Формат" data-ua="Формат" data-en="Format"><span class="t"
+                            data-ru="Онлайн / Оффлайн" data-ua="Онлайн / Офлайн"
+                            data-en="Online / Offline"></span></li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👨‍👩‍👧</div>
+                <h3 class="service-name t" data-ru="Консультирование для родителей"
+                    data-ua="Консультування для батьків" data-en="Parental Counselling"></h3>
+                <p class="service-desc t"
+                    data-ru="Поддержка родителей в вопросах воспитания, коммуникации с детьми и семейной динамики."
+                    data-ua="Підтримка батьків у питаннях виховання, комунікації з дітьми та сімейної динаміки."
+                    data-en="Support for parents around parenting, communication with children and family dynamics.">
+                </p>
+                <ul class="service-details">
+                    <li class="t" data-ru="Длительность" data-ua="Тривалість" data-en="Duration"><span>55
+                            мин</span></li>
+                    <li class="t" data-ru="Формат" data-ua="Формат" data-en="Format"><span class="t"
+                            data-ru="Онлайн / Оффлайн" data-ua="Онлайн / Офлайн"
+                            data-en="Online / Offline"></span></li>
+                    <li class="t" data-ru="Подход" data-ua="Підхід" data-en="Approach"><span>ACT</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <!-- NOTE: placeholder testimonials — replace with real, consented client reviews before launch (see README). -->
+    <section class="testimonials" id="testimonials">
+        <span class="section-tag t" data-ru="Отзывы" data-ua="Відгуки" data-en="Reviews"></span>
+        <h2 class="section-title t" data-ru="Что говорят <em>клиенты</em>" data-ua="Що кажуть <em>клієнти</em>"
+            data-en="What <em>clients</em> say">
+        </h2>
+        <p class="section-subtitle t"
+            data-ru="Пример оформления блока — замените на реальные отзывы клиентов (с их согласия) перед публикацией сайта."
+            data-ua="Приклад оформлення блоку — замініть на реальні відгуки клієнтів (за їхньою згодою) перед публікацією сайту."
+            data-en="Placeholder layout — replace with real client reviews (with their consent) before launch."
+            style="opacity:0.7;font-style:italic;">
+        </p>
+        <div class="testimonials-grid reveal">
+            <div class="testimonial-card">
+                <p class="testimonial-quote t"
+                    data-ru="«Впервые почувствовала, что меня не торопят и не осуждают. Работа с тревогой дала результат уже через пару месяцев»"
+                    data-ua="«Вперше відчула, що мене не квапить і не осуджує. Робота з тривогою дала результат вже за пару місяців»"
+                    data-en="“For the first time I felt I wasn't being rushed or judged. Working on my anxiety showed results within a couple of months”">
+                </p>
+                <div class="testimonial-name t" data-ru="Клиентка, консультирование"
+                    data-ua="Клієнтка, консультування" data-en="Client, counselling"></div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote t"
+                    data-ru="«АСТ-подход помог мне перестать бороться с выгоранием и начать двигаться дальше»"
+                    data-ua="«АСТ-підхід допоміг мені перестати боротися з вигоранням і почати рухатися далі»"
+                    data-en="“The ACT approach helped me stop fighting burnout and start moving forward”">
+                </p>
+                <div class="testimonial-name t" data-ru="Клиент, психотерапия" data-ua="Клієнт, психотерапія"
+                    data-en="Client, psychotherapy"></div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote t"
+                    data-ru="«Понятные объяснения, никакого давления. Стало легче разговаривать с ребёнком»"
+                    data-ua="«Зрозумілі пояснення, жодного тиску. Стало легше розмовляти з дитиною»"
+                    data-en="“Clear explanations, no pressure. It became easier to talk with my child”">
+                </p>
+                <div class="testimonial-name t" data-ru="Родитель, консультирование для родителей"
+                    data-ua="Батько/мати, консультування для батьків" data-en="Parent, parental counselling"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+        <span class="section-tag t" data-ru="Стоимость" data-ua="Вартість" data-en="Pricing"></span>
+        <h2 class="section-title t" data-ru="Прозрачная <em>стоимость</em>" data-ua="Прозора <em>вартість</em>"
+            data-en="Transparent <em>pricing</em>">
+        </h2>
+        <p class="section-subtitle t"
+            data-ru="Одна цена для всех форматов работы. Оплата — онлайн, картой, через защищённый платёжный сервис WayForPay."
+            data-ua="Одна ціна для всіх форматів роботи. Оплата — онлайн, карткою, через захищений платіжний сервіс WayForPay."
+            data-en="One price across all formats. Payment is online, by card, via the secure WayForPay payment service.">
+        </p>
+        <div class="pricing-grid reveal">
+            <div class="price-card">
+                <div class="price-name t" data-ru="Разовая сессия" data-ua="Разова сесія" data-en="Single session">
+                </div>
+                <div class="price-value">2 000 <small>UAH</small></div>
+                <div class="price-note t" data-ru="за одну сессию, 55 минут" data-ua="за одну сесію, 55 хвилин"
+                    data-en="per session, 55 minutes"></div>
+                <ul class="price-list">
+                    <li class="t" data-ru="Онлайн или оффлайн" data-ua="Онлайн або офлайн"
+                        data-en="Online or offline"></li>
+                    <li class="t" data-ru="Подходит для первой встречи" data-ua="Підходить для першої зустрічі"
+                        data-en="Good for a first session"></li>
+                    <li class="t" data-ru="Отмена за 24 часа — бесплатно" data-ua="Скасування за 24 години — безкоштовно"
+                        data-en="Free cancellation up to 24h before"></li>
+                </ul>
+                <a href="#booking" class="btn-outline" style="width:100%;text-align:center;display:block;"
+                    onclick="preselectPlan('single')">
+                    <span class="t" data-ru="Выбрать" data-ua="Обрати" data-en="Choose"></span>
+                </a>
+            </div>
+            <div class="price-card featured"
+                data-badge="Save 5%">
+                <div class="price-name t" data-ru="Пакет из 4 сессий" data-ua="Пакет із 4 сесій"
+                    data-en="4-session package"></div>
+                <div class="price-value">7 600 <small>UAH</small></div>
+                <div class="price-note t" data-ru="1 900 ₴ за сессию — выгода 400 ₴"
+                    data-ua="1 900 ₴ за сесію — вигода 400 ₴" data-en="1,900 UAH per session — save 400 UAH"></div>
+                <ul class="price-list">
+                    <li class="t" data-ru="Рекомендуется для регулярной терапии" data-ua="Рекомендовано для регулярної терапії"
+                        data-en="Recommended for ongoing therapy"></li>
+                    <li class="t" data-ru="Фиксирует ваше время в расписании" data-ua="Фіксує ваш час у розкладі"
+                        data-en="Reserves your recurring time slot"></li>
+                    <li class="t" data-ru="Оплата один раз, списывается по сессиям"
+                        data-ua="Оплата один раз, списується по сесіях"
+                        data-en="Pay once, used across sessions"></li>
+                </ul>
+                <a href="#booking" class="btn-primary" style="width:100%;text-align:center;display:block;"
+                    onclick="preselectPlan('package4')">
+                    <span class="t" data-ru="Выбрать" data-ua="Обрати" data-en="Choose"></span>
+                </a>
+            </div>
+        </div>
+        <p class="pricing-legal t"
+            data-ru="Оплата производится заранее, при бронировании, через сервис WayForPay — данные вашей карты не передаются и не хранятся на этом сайте. Условия отмены и переноса сессий описаны в <a href='#consent'>информированном согласии</a>."
+            data-ua="Оплата здійснюється заздалегідь, при бронюванні, через сервіс WayForPay — дані вашої картки не передаються і не зберігаються на цьому сайті. Умови скасування та перенесення сесій описані в <a href='#consent'>інформованій згоді</a>."
+            data-en="Payment is collected upfront at booking via WayForPay — your card details are never sent to or stored on this site. Cancellation and rescheduling terms are described in the <a href='#consent'>informed consent</a>.">
+        </p>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="process">
+        <span class="section-tag t" data-ru="Как проходит работа" data-ua="Як відбувається робота"
+            data-en="How it works"></span>
+        <h2 class="section-title t" data-ru="От первого шага до <em>результата</em>"
+            data-ua="Від першого кроку до <em>результату</em>" data-en="From first step to <em>results</em>">
+        </h2>
+        <p class="section-subtitle t"
+            data-ru="Процесс терапии прозрачен. Вы всегда знаете, что происходит и почему."
+            data-ua="Процес терапії прозорий. Ви завжди знаєте, що відбувається і чому."
+            data-en="The therapy process is transparent. You always know what is happening and why.">
+        </p>
+        <div class="process-steps reveal">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-title t" data-ru="Заявка" data-ua="Заявка" data-en="Application"></div>
+                <div class="step-text t"
+                    data-ru="Заполняете форму и оплачиваете сессию онлайн. Я отвечаю в течение 24 часов."
+                    data-ua="Заповнюєте форму і оплачуєте сесію онлайн. Я відповідаю протягом 24 годин."
+                    data-en="Fill the form and pay for the session online. I respond within 24 hours.">
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-title t" data-ru="Первая встреча" data-ua="Перша зустріч"
+                    data-en="First session">
+                </div>
+                <div class="step-text t"
+                    data-ru="Знакомимся, обсуждаем правила, я узнаю ваш запрос. 55 минут онлайн или оффлайн."
+                    data-ua="Знайомимося, обговорюємо правила, я дізнаюся ваш запит. 55 хвилин онлайн або офлайн."
+                    data-en="We meet, discuss the rules, I learn your request. 55 minutes online or in person.">
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-title t" data-ru="Диагностика" data-ua="Діагностика" data-en="Assessment"></div>
+                <div class="step-text t"
+                    data-ru="2–3 сессии уходят на оценку ситуации и согласование целей терапии."
+                    data-ua="2–3 сесії йдуть на оцінку ситуації та узгодження цілей терапії."
+                    data-en="2–3 sessions for assessing the situation and agreeing on therapy goals.">
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-title t" data-ru="Работа и результат" data-ua="Робота і результат"
+                    data-en="Work & results"></div>
+                <div class="step-text t"
+                    data-ru="Регулярные встречи, домашние задания, обратная связь. Движение в сторону ваших ценностей."
+                    data-ua="Регулярні зустрічі, домашні завдання, зворотний зв'язок. Рух у напрямку ваших цінностей."
+                    data-en="Regular sessions, homework, feedback. Moving toward your values.">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIALIZATIONS -->
+    <section class="specializations" id="specializations">
+        <span class="section-tag t" data-ru="Специализация" data-ua="Спеціалізація" data-en="Specialization"></span>
+        <h2 class="section-title t" data-ru="С чем я <em>работаю</em>" data-ua="З чим я <em>працюю</em>"
+            data-en="What I <em>work with</em>">
+        </h2>
+        <div class="spec-columns reveal">
+            <div>
+                <div class="spec-group-title t" data-ru="✓ Работаю с:" data-ua="✓ Працюю з:"
+                    data-en="✓ I work with:">
+                </div>
+                <ul class="spec-list">
+                    <li class="t" data-ru="Тревога и хронический стресс" data-ua="Тривога і хронічний стрес"
+                        data-en="Anxiety and chronic stress"></li>
+                    <li class="t" data-ru="Эмоциональное выгорание" data-ua="Емоційне вигорання"
+                        data-en="Emotional burnout"></li>
+                    <li class="t" data-ru="Сложности в отношениях" data-ua="Труднощі у стосунках"
+                        data-en="Relationship difficulties"></li>
+                    <li class="t" data-ru="Конфликты (рабочие и личные)" data-ua="Конфлікти (робочі та особисті)"
+                        data-en="Conflicts (work and personal)"></li>
+                    <li class="t" data-ru="Самооценка и принятие себя" data-ua="Самооцінка та прийняття себе"
+                        data-en="Self-esteem and self-acceptance"></li>
+                    <li class="t" data-ru="Жизненные переходы и кризисы" data-ua="Життєві переходи та кризи"
+                        data-en="Life transitions and crises"></li>
+                    <li class="t" data-ru="Депрессивные состояния" data-ua="Депресивні стани"
+                        data-en="Depressive states"></li>
+                    <li class="t" data-ru="Вопросы воспитания детей" data-ua="Питання виховання дітей"
+                        data-en="Parenting questions"></li>
+                </ul>
+            </div>
+            <div>
+                <div class="spec-group-title no t" data-ru="— Не работаю с:" data-ua="— Не працюю з:"
+                    data-en="— I do not work with:"></div>
+                <ul class="spec-list no-list">
+                    <li class="t" data-ru="Травма и ПТСР" data-ua="Травма та ПТСР" data-en="Trauma and PTSD"></li>
+                    <li class="t" data-ru="Панические атаки и фобии" data-ua="Панічні атаки та фобії"
+                        data-en="Panic attacks and phobias"></li>
+                    <li class="t" data-ru="Зависимости" data-ua="Залежності" data-en="Addictions"></li>
+                    <li class="t" data-ru="Суицидальные риски" data-ua="Суїцидальні ризики"
+                        data-en="Suicidal risk">
+                    </li>
+                    <li class="t" data-ru="Парная / семейная терапия" data-ua="Парна / сімейна терапія"
+                        data-en="Couples / family therapy"></li>
+                    <li class="t" data-ru="Клиенты до 18 лет" data-ua="Клієнти до 18 років"
+                        data-en="Clients under 18">
+                    </li>
+                    <li class="t" data-ru="Расстройства пищевого поведения" data-ua="Розлади харчової поведінки"
+                        data-en="Eating disorders"></li>
+                    <li class="t" data-ru="Пожилой возраст" data-ua="Похилий вік" data-en="Elderly clients"></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMED CONSENT -->
+    <section class="consent" id="consent">
+        <span class="section-tag t" data-ru="Документы" data-ua="Документи" data-en="Documents"></span>
+        <h2 class="section-title t" data-ru="Информированное <em>согласие</em>" data-ua="Інформована <em>згода</em>"
+            data-en="Informed <em>consent</em>">
+        </h2>
+        <p class="section-subtitle t"
+            data-ru="Ознакомьтесь с правилами работы до первой сессии. Это поможет нам начать работу продуктивно."
+            data-ua="Ознайомтеся з правилами роботи до першої сесії. Це допоможе нам розпочати роботу продуктивно."
+            data-en="Please read the working rules before the first session. This will help us start productively.">
+        </p>
+        <div class="consent-box reveal">
+            <div class="consent-section-title t" data-ru="Общие положения" data-ua="Загальні положення"
+                data-en="General provisions"></div>
+            <p class="consent-text t"
+                data-ru="Психологическое консультирование и психотерапия — это особый вид отношений, которые строятся по определённым правилам. Терапевт и клиент имеют права и обязанности, описанные ниже. Контракт заключается устно, через словесно выражаемое согласие обеих сторон."
+                data-ua="Психологічне консультування та психотерапія — це особливий вид стосунків, які будуються за певними правилами. Терапевт і клієнт мають права та обов'язки, описані нижче."
+                data-en="Psychological counselling and psychotherapy are a special kind of relationship built on certain rules. The therapist and client have rights and responsibilities described below.">
+            </p>
+            <p class="consent-text t"
+                data-ru="В любой момент вы можете отказаться от выполнения задания или применения методики, если это вызывает дискомфорт. Подобный отказ не повлияет на наши отношения."
+                data-ua="У будь-який момент ви можете відмовитись від виконання завдання або застосування методики, якщо це викликає дискомфорт."
+                data-en="At any time you may decline a task or technique if it causes discomfort. Such refusal will not affect our relationship.">
+            </p>
+
+            <div class="consent-section-title t" data-ru="Конфиденциальность" data-ua="Конфіденційність"
+                data-en="Confidentiality"></div>
+            <p class="consent-text t"
+                data-ru="Я не раскрываю вашу личность никому и ни при каких обстоятельствах, кроме случаев существенного риска суицида, угрозы жизни третьих лиц или насилия в отношении несовершеннолетних — в соответствии с действующим законодательством."
+                data-ua="Я не розкриваю вашу особистість нікому і ні за яких обставин, крім випадків суттєвого ризику суїциду, загрози життю третіх осіб або насильства щодо неповнолітніх."
+                data-en="I do not disclose your identity to anyone under any circumstances, except for cases of significant suicide risk, threat to the life of others, or violence against minors — in accordance with applicable law.">
+            </p>
+
+            <div class="consent-section-title t" data-ru="Оплата и режим" data-ua="Оплата і режим"
+                data-en="Payment & schedule"></div>
+            <p class="consent-text t"
+                data-ru="Оплата производится онлайн заранее, при бронировании сессии, через сервис WayForPay. Стандартный режим: встречи раз в неделю, 55 минут. Отмена — не позднее, чем за 24 часа. При отмене в течение 24 часов до сессии оплата не возвращается; сессию можно перенести один раз бесплатно, если предупредить заранее."
+                data-ua="Оплата здійснюється онлайн заздалегідь, при бронюванні сесії, через сервіс WayForPay. Стандартний режим: зустрічі раз на тиждень, 55 хвилин. Скасування — не пізніше ніж за 24 години."
+                data-en="Payment is collected online in advance, at the time of booking, via WayForPay. Standard schedule: once a week, 55 minutes. Cancellations must be made at least 24 hours in advance; cancellations within 24 hours are non-refundable, though a session can be rescheduled once free of charge if you notify in advance.">
+            </p>
+
+            <div class="consent-section-title t" data-ru="Завершение терапии" data-ua="Завершення терапії"
+                data-en="Ending therapy"></div>
+            <p class="consent-text t"
+                data-ru="Вы вправе завершить терапию в любой момент. Я предлагаю посвятить 2–3 встречи завершению процесса — для плавного и безопасного выхода. Я также оставляю за собой право прекратить терапию в случаях, выходящих за границы моей компетентности."
+                data-ua="Ви маєте право завершити терапію будь-коли. Я пропоную присвятити 2–3 зустрічі завершенню процесу — для плавного і безпечного виходу."
+                data-en="You may end therapy at any time. I suggest dedicating 2–3 sessions to the closing process for a smooth and safe ending.">
+            </p>
+
+            <div class="consent-section-title t" data-ru="Контактная информация" data-ua="Контактна інформація"
+                data-en="Contact information"></div>
+            <p class="consent-text">
+                <strong class="t" data-ru="Психолог:" data-ua="Психолог:" data-en="Psychologist:"></strong> <span
+                    class="t" data-ru="Конюхова Наталья Леонидовна" data-ua="Конюхова Наталія Леонідівна"
+                    data-en="Natalya Leonidovna Konyukhova"></span><br>
+                <strong>Telegram:</strong> @natalyakonuhova<br>
+                <strong>Email:</strong> natalya.konuhova.psy@gmail.com
+            </p>
+        </div>
+    </section>
+
+    <!-- WAITLIST BANNER -->
+    <div class="waitlist-banner reveal" id="waitlist">
+        <div class="waitlist-text">
+            <h3 class="t" data-ru="Сейчас все места заняты" data-ua="Зараз усі місця зайняті"
+                data-en="Currently fully booked"></h3>
+            <p class="t"
+                data-ru="Запишитесь в лист ожидания — я свяжусь с вами, как только появится место. Ваша заявка будет в приоритете."
+                data-ua="Запишіться до листа очікування — я зв'яжуся з вами, щойно з'явиться місце. Ваша заявка буде в пріоритеті."
+                data-en="Join the waitlist — I'll contact you as soon as a spot opens. Your application will be prioritized.">
+            </p>
+        </div>
+        <button class="btn-waitlist" onclick="preselectPlan('waitlist')">
+            <span class="t" data-ru="Встать в очередь" data-ua="Стати в чергу" data-en="Join waitlist"></span>
+        </button>
+    </div>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <span class="section-tag t" data-ru="Частые вопросы" data-ua="Часті питання" data-en="FAQ"></span>
+        <h2 class="section-title t" data-ru="Отвечаю на <em>вопросы</em>"
+            data-ua="Відповідаю на <em>запитання</em>" data-en="Answering your <em>questions</em>">
+        </h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-q">
+                    <span class="t" data-ru="В чём разница между консультированием и терапией?"
+                        data-ua="У чому різниця між консультуванням та терапією?"
+                        data-en="What is the difference between counselling and therapy?"></span>
+                    <span class="faq-arrow">↓</span>
+                </div>
+                <div class="faq-a t"
+                    data-ru="Консультирование — это краткосрочная работа (~10 сессий) с конкретной проблемой. Психотерапия — более глубокий и длительный процесс изменения устойчивых паттернов поведения, эмоций и мышления."
+                    data-ua="Консультування — це короткострокова робота (~10 сесій) з конкретною проблемою. Психотерапія — більш глибокий і тривалий процес зміни стійких паттернів поведінки, емоцій і мислення."
+                    data-en="Counselling is short-term work (~10 sessions) with a specific problem. Psychotherapy is a deeper and longer process of changing persistent behavioral, emotional and thinking patterns.">
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">
+                    <span class="t" data-ru="Как проходит онлайн-сессия?" data-ua="Як відбувається онлайн-сесія?"
+                        data-en="How does an online session work?"></span>
+                    <span class="faq-arrow">↓</span>
+                </div>
+                <div class="faq-a t"
+                    data-ru="Сессия проходит в видеозвонке (Zoom, Google Meet или другой удобный сервис). Важно, чтобы вы находились в тихом месте без посторонних, со стабильным интернетом."
+                    data-ua="Сесія відбувається у відеодзвінку (Zoom, Google Meet або інший зручний сервіс). Важливо, щоб ви знаходилися в тихому місці без сторонніх, зі стабільним інтернетом."
+                    data-en="The session takes place via video call (Zoom, Google Meet or another convenient service). It's important that you are in a quiet place without others, with a stable internet connection.">
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">
+                    <span class="t" data-ru="Как и когда я оплачиваю сессию?" data-ua="Як і коли я оплачую сесію?"
+                        data-en="How and when do I pay for a session?"></span>
+                    <span class="faq-arrow">↓</span>
+                </div>
+                <div class="faq-a t"
+                    data-ru="Оплата происходит онлайн, в момент бронирования, через защищённый платёжный виджет WayForPay (картой Visa/Mastercard). Данные карты вводятся на стороне WayForPay и не передаются мне и не хранятся на этом сайте."
+                    data-ua="Оплата відбувається онлайн, у момент бронювання, через захищений платіжний віджет WayForPay (карткою Visa/Mastercard). Дані картки вводяться на стороні WayForPay і не зберігаються на цьому сайті."
+                    data-en="Payment happens online, at the moment of booking, through the secure WayForPay widget (Visa/Mastercard). Card details are entered on WayForPay's side and are never sent to me or stored on this site.">
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">
+                    <span class="t" data-ru="Что если мне нужно отменить или перенести сессию?"
+                        data-ua="Що якщо мені потрібно скасувати або перенести сесію?"
+                        data-en="What if I need to cancel or reschedule?"></span>
+                    <span class="faq-arrow">↓</span>
+                </div>
+                <div class="faq-a t"
+                    data-ru="Предупредите не позднее, чем за 24 часа — сессию можно перенести бесплатно. При отмене позже этого срока оплата не возвращается, так как время уже было зарезервировано."
+                    data-ua="Попередьте не пізніше ніж за 24 години — сесію можна перенести безкоштовно. При скасуванні пізніше цього терміну оплата не повертається."
+                    data-en="Let me know at least 24 hours in advance and the session can be rescheduled free of charge. Cancellations after that are non-refundable, as the time slot was already reserved.">
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">
+                    <span class="t" data-ru="Гарантируете ли вы результат?" data-ua="Чи гарантуєте ви результат?"
+                        data-en="Do you guarantee results?"></span>
+                    <span class="faq-arrow">↓</span>
+                </div>
+                <div class="faq-a t"
+                    data-ru="100% результата гарантировать невозможно — это честно. Но если мы установим сотрудничество, основанное на включённости обеих сторон, вероятность позитивной динамики будет высокой."
+                    data-ua="100% результату гарантувати неможливо — це чесно. Але якщо ми встановимо співпрацю, засновану на залученості обох сторін, вірогідність позитивної динаміки буде високою."
+                    data-en="A 100% result cannot be guaranteed — this is honest. But if we establish a collaborative relationship based on engagement from both sides, the probability of positive change is high.">
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">
+                    <span class="t" data-ru="Что если я захочу прекратить терапию?"
+                        data-ua="Що якщо я захочу припинити терапію?"
+                        data-en="What if I want to stop therapy?"></span>
+                    <span class="faq-arrow">↓</span>
+                </div>
+                <div class="faq-a t"
+                    data-ru="Вы вправе закончить терапию в любой момент без объяснений. Я лишь предложу посвятить 2–3 встречи завершению — для мягкого выхода из процесса."
+                    data-ua="Ви маєте право завершити терапію будь-коли без пояснень. Я лише запропоную присвятити 2–3 зустрічі завершенню — для м'якого виходу з процесу."
+                    data-en="You may end therapy at any time without explanation. I will only suggest dedicating 2–3 sessions to the closing — for a gentle exit from the process.">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="booking" id="booking">
+        <span class="section-tag t" data-ru="Запись и оплата" data-ua="Запис і оплата" data-en="Book & pay"></span>
+        <h2 class="section-title t" data-ru="Начнём <em>вместе</em>" data-ua="Почнемо <em>разом</em>"
+            data-en="Let's start <em>together</em>">
+        </h2>
+        <div class="booking-container">
+            <div class="booking-info reveal">
+                <p class="t"
+                    data-ru="Заполните форму и оплатите сессию онлайн — я подтвержу время в течение 24 часов. Если удобнее списаться напрямую, пишите в Telegram или на почту."
+                    data-ua="Заповніть форму і оплатіть сесію онлайн — я підтверджу час протягом 24 годин. Якщо зручніше написати напряму, пишіть у Telegram або на пошту."
+                    data-en="Fill in the form and pay for the session online — I'll confirm the time within 24 hours. If it's easier to reach out directly, message me on Telegram or by email.">
+                </p>
+                <div class="contact-links">
+                    <a href="https://t.me/natalyakonuhova" class="contact-link" target="_blank" rel="noopener">
+                        <span class="contact-link-icon">✈️</span>
+                        <div>
+                            <div class="contact-link-text">Telegram</div>
+                            <div class="contact-link-val">@natalyakonuhova</div>
+                        </div>
+                    </a>
+                    <a href="mailto:natalya.konuhova.psy@gmail.com" class="contact-link">
+                        <span class="contact-link-icon">📧</span>
+                        <div>
+                            <div class="contact-link-text">Email</div>
+                            <div class="contact-link-val">natalya.konuhova.psy@gmail.com</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="form-container reveal">
+                <div id="form-wrap">
+                    <div class="form-title t" data-ru="Оставить заявку" data-ua="Залишити заявку"
+                        data-en="Send application"></div>
+
+                    <div class="form-group">
+                        <label class="form-label t" data-ru="Ваше имя *" data-ua="Ваше ім'я *"
+                            data-en="Your name *"></label>
+                        <input type="text" class="form-input" id="fname" placeholder="Наталья" autocomplete="name">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label t" data-ru="Telegram / телефон *" data-ua="Telegram / телефон *"
+                            data-en="Telegram / phone *"></label>
+                        <input type="text" class="form-input" id="fcontact" placeholder="@username или +380..."
+                            autocomplete="tel">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label t" data-ru="Email (для чека об оплате)"
+                            data-ua="Email (для чека про оплату)" data-en="Email (for the payment receipt)"></label>
+                        <input type="email" class="form-input" id="femail" placeholder="you@example.com"
+                            autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label t" data-ru="Формат работы *" data-ua="Формат роботи *"
+                            data-en="Type of work *"></label>
+                        <div class="service-select-grid">
+                            <div class="service-option" onclick="selectService(this, 'consulting')">
+                                <div class="service-option-icon">🌱</div>
+                                <div class="service-option-name t" data-ru="Консультирование"
+                                    data-ua="Консультування" data-en="Counselling"></div>
+                            </div>
+                            <div class="service-option" onclick="selectService(this, 'therapy')">
+                                <div class="service-option-icon">🌊</div>
+                                <div class="service-option-name t" data-ru="Психотерапия" data-ua="Психотерапія"
+                                    data-en="Psychotherapy"></div>
+                            </div>
+                            <div class="service-option" onclick="selectService(this, 'parenting')">
+                                <div class="service-option-icon">👨‍👩‍👧</div>
+                                <div class="service-option-name t" data-ru="Для родителей" data-ua="Для батьків"
+                                    data-en="For parents"></div>
+                            </div>
+                            <div class="service-option" onclick="selectService(this, 'waitlist')">
+                                <div class="service-option-icon">⏳</div>
+                                <div class="service-option-name t" data-ru="Лист ожидания" data-ua="Лист очікування"
+                                    data-en="Waitlist"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="plan-group">
+                        <label class="form-label t" data-ru="Тариф *" data-ua="Тариф *" data-en="Plan *"></label>
+                        <div class="plan-select-grid">
+                            <div class="plan-option" onclick="selectPlan(this, 'single')">
+                                <div class="plan-option-name t" data-ru="Разовая сессия" data-ua="Разова сесія"
+                                    data-en="Single session"></div>
+                                <div class="plan-option-price">2 000 ₴</div>
+                            </div>
+                            <div class="plan-option" onclick="selectPlan(this, 'package4')">
+                                <div class="plan-option-name t" data-ru="Пакет из 4" data-ua="Пакет із 4"
+                                    data-en="Package of 4"></div>
+                                <div class="plan-option-price">7 600 ₴</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="amount-summary" id="amount-summary" style="display:none;">
+                        <span class="amount-summary-label t" data-ru="К оплате" data-ua="До сплати"
+                            data-en="Total due"></span>
+                        <span class="amount-summary-value" id="amount-value">— ₴</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label t" data-ru="Что вас беспокоит?" data-ua="Що вас турбує?"
+                            data-en="What is bothering you?"></label>
+                        <textarea class="form-textarea" id="fmessage" placeholder="..."></textarea>
+                    </div>
+
+                    <div class="consent-check">
+                        <input type="checkbox" id="consent-check">
+                        <label for="consent-check">
+                            <span class="t" data-ru="Я прочитала(л) " data-ua="Я прочитала(в) "
+                                data-en="I have read the "></span>
+                            <a href="#consent" class="t" data-ru="информированное согласие"
+                                data-ua="інформовану згоду" data-en="informed consent"></a>
+                            <span class="t" data-ru=" и согласна(ен) с его условиями, включая условия оплаты"
+                                data-ua=" і погоджуюсь з його умовами, включно з умовами оплати"
+                                data-en=" and agree to its terms, including the payment terms"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-error" id="form-error"></div>
+
+                    <button class="btn-primary" id="submit-btn" onclick="submitForm()"
+                        style="width:100%;text-align:center;">
+                        <span class="t" id="submit-btn-label" data-ru="Оставить заявку" data-ua="Залишити заявку"
+                            data-en="Send application"></span>
+                    </button>
+
+                    <div class="payment-badges">
+                        <span>🔒</span>
+                        <span class="t" data-ru="Безопасная оплата через WayForPay · PCI DSS"
+                            data-ua="Безпечна оплата через WayForPay · PCI DSS"
+                            data-en="Secure payment via WayForPay · PCI DSS"></span>
+                    </div>
+                </div>
+
+                <div class="form-success" id="form-success">
+                    <div class="form-success-icon">🌿</div>
+                    <div class="form-success-title t" id="form-success-title" data-ru="Заявка отправлена!"
+                        data-ua="Заявку надіслано!" data-en="Application sent!"></div>
+                    <div class="form-success-text t" id="form-success-text"
+                        data-ru="Я свяжусь с вами в течение 24 часов. Если не получите ответа — напишите в Telegram: @natalyakonuhova"
+                        data-ua="Я зв'яжусь з вами протягом 24 годин. Якщо не отримаєте відповіді — напишіть у Telegram: @natalyakonuhova"
+                        data-en="I will contact you within 24 hours. If you don't hear back — message me on Telegram: @natalyakonuhova">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRISIS -->
+    <div class="crisis">
+        <div class="crisis-box reveal">
+            <div class="crisis-title t" data-ru="🆘 Нужна срочная помощь?" data-ua="🆘 Потрібна термінова допомога?"
+                data-en="🆘 Need urgent help?"></div>
+            <p class="crisis-text t"
+                data-ru="Если вам нужна экстренная психологическая помощь — позвоните на горячую линию. Это бесплатно и анонимно."
+                data-ua="Якщо вам потрібна екстрена психологічна допомога — зателефонуйте на гарячу лінію. Це безкоштовно та анонімно."
+                data-en="If you need emergency psychological help — call a hotline. It's free and anonymous.">
+            </p>
+            <div class="crisis-lines">
+                <div class="crisis-line">
+                    <span class="crisis-line-icon">📞</span>
+                    <span class="t" data-ru="0-800-505-170 — телефон доверия Украины (бесплатно)"
+                        data-ua="0-800-505-170 — телефон довіри України (безкоштовно)"
+                        data-en="0-800-505-170 — Ukraine hotline (free)"></span>
+                </div>
+                <div class="crisis-line">
+                    <span class="crisis-line-icon">📞</span>
+                    <span class="t" data-ru="7333 — экстренная психологическая помощь (Украина)"
+                        data-ua="7333 — екстрена психологічна допомога (Україна)"
+                        data-en="7333 — emergency psychological help (Ukraine)"></span>
+                </div>
+                <div class="crisis-line">
+                    <span class="crisis-line-icon">🚨</span>
+                    <span class="t" data-ru="112 — служба экстренной помощи"
+                        data-ua="112 — служба екстреної допомоги" data-en="112 — emergency services"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand t" data-ru="Наталья Конюхова" data-ua="Наталія Конюхова"
+                    data-en="Natalya Konyukhova"></div>
+                <div class="footer-desc t"
+                    data-ru="Психолог, АСТ-терапевт, конфликтолог. Онлайн и оффлайн. Помогаю найти опору в себе."
+                    data-ua="Психолог, АСТ-терапевт, конфліктолог. Онлайн та офлайн. Допомагаю знайти опору в собі."
+                    data-en="Psychologist, ACT therapist, conflict specialist. Online and offline. Helping you find ground within yourself.">
+                </div>
+            </div>
+            <div>
+                <div class="footer-heading t" data-ru="Навигация" data-ua="Навігація" data-en="Navigation"></div>
+                <ul class="footer-links">
+                    <li><a href="#about" class="t" data-ru="Обо мне" data-ua="Про мене" data-en="About"></a></li>
+                    <li><a href="#services" class="t" data-ru="Услуги" data-ua="Послуги"
+                            data-en="Services"></a></li>
+                    <li><a href="#pricing" class="t" data-ru="Стоимость" data-ua="Вартість"
+                            data-en="Pricing"></a></li>
+                    <li><a href="#consent" class="t" data-ru="Информированное согласие" data-ua="Інформована згода"
+                            data-en="Informed consent"></a></li>
+                    <li><a href="#faq" class="t" data-ru="FAQ" data-ua="FAQ" data-en="FAQ"></a></li>
+                    <li><a href="#booking" class="t" data-ru="Записаться" data-ua="Записатись"
+                            data-en="Book session"></a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-heading t" data-ru="Контакты" data-ua="Контакти" data-en="Contact"></div>
+                <ul class="footer-links">
+                    <li><a href="https://t.me/natalyakonuhova">Telegram: @natalyakonuhova</a></li>
+                    <li><a href="mailto:natalya.konuhova.psy@gmail.com">natalya.konuhova.psy@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copy t" data-ru="© 2025 Конюхова Наталья Леонидовна"
+                data-ua="© 2025 Конюхова Наталія Леонідівна" data-en="© 2025 Natalya Leonidovna Konyukhova"></div>
+            <div class="footer-legal">
+                <a href="#" class="policy-link" onclick="openPrivacy(event)">
+                    <span class="t" data-ru="Политика конфиденциальности" data-ua="Політика конфіденційності"
+                        data-en="Privacy policy"></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PRIVACY MODAL -->
+    <div class="modal-overlay" id="privacy-modal" onclick="closePrivacy(event)">
+        <div class="modal">
+            <h2 class="t" data-ru="Политика конфиденциальности" data-ua="Політика конфіденційності"
+                data-en="Privacy Policy"></h2>
+            <p class="t"
+                data-ru="Настоящий сайт принадлежит психологу Конюховой Наталье Леонидовне (ФЛП / ФОП). Сайт не является медицинским ресурсом и не заменяет психиатрическую помощь."
+                data-ua="Цей сайт належить психологу Конюховій Наталії Леонідівні (ФОП). Сайт не є медичним ресурсом і не замінює психіатричну допомогу."
+                data-en="This website belongs to psychologist Natalya Leonidovna Konyukhova. The website is not a medical resource and does not replace psychiatric care.">
+            </p>
+            <p class="t"
+                data-ru="Персональные данные, переданные через форму заявки, используются исключительно для связи с вами и организации сессий. Данные не передаются третьим лицам, кроме платёжного оператора WayForPay, необходимого для обработки оплаты. Согласно Закону Украины «О защите персональных данных», вы имеете право запросить удаление ваших данных в любое время."
+                data-ua="Персональні дані, передані через форму заявки, використовуються виключно для зв'язку з вами та організації сесій. Дані не передаються третім особам, крім платіжного оператора WayForPay, необхідного для обробки оплати."
+                data-en="Personal data submitted via the application form is used solely for contacting you and organizing sessions. Data is not shared with third parties, except the WayForPay payment processor required to process payment.">
+            </p>
+            <p class="t"
+                data-ru="Оплата обрабатывается сертифицированным платёжным провайдером WayForPay (соответствие стандарту PCI DSS). Данные банковской карты вводятся непосредственно на защищённой странице/виджете WayForPay и никогда не передаются на сервер этого сайта и не сохраняются на нём."
+                data-ua="Оплата обробляється сертифікованим платіжним провайдером WayForPay (відповідність стандарту PCI DSS). Дані банківської картки вводяться безпосередньо на захищеній сторінці/віджеті WayForPay і ніколи не передаються на сервер цього сайту."
+                data-en="Payments are processed by the certified payment provider WayForPay (PCI DSS compliant). Card details are entered directly on WayForPay's secure page/widget and are never transmitted to or stored on this site's server.">
+            </p>
+            <p class="t"
+                data-ru="Сайт использует cookies для корректной работы. Продолжая использование сайта, вы соглашаетесь с использованием cookies."
+                data-ua="Сайт використовує cookies для коректної роботи. Продовжуючи використання сайту, ви погоджуєтесь з використанням cookies."
+                data-en="The website uses cookies for proper operation. By continuing to use the site, you agree to the use of cookies.">
+            </p>
+            <p class="t" data-ru="По вопросам: natalya.konuhova.psy@gmail.com"
+                data-ua="З питань: natalya.konuhova.psy@gmail.com"
+                data-en="For inquiries: natalya.konuhova.psy@gmail.com">
+            </p>
+            <button class="modal-close" onclick="document.getElementById('privacy-modal').classList.remove('open')">
+                <span class="t" data-ru="Закрыть" data-ua="Закрити" data-en="Close"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- COOKIE BANNER -->
+    <div id="cookie-banner"
+        style="position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:white;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;z-index:9999;gap:24px;font-size:13px;">
+        <span class="t"
+            data-ru="Этот сайт использует cookies. Продолжая использование, вы соглашаетесь с нашей политикой конфиденциальности."
+            data-ua="Цей сайт використовує cookies. Продовжуючи використання, ви погоджуєтесь з нашою політикою конфіденційності."
+            data-en="This site uses cookies. By continuing, you agree to our privacy policy.">
+        </span>
+        <button onclick="document.getElementById('cookie-banner').style.display='none'"
+            style="background:var(--terracotta);color:white;border:none;padding:10px 24px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:1px;cursor:pointer;white-space:nowrap;border-radius:2px;">OK</button>
+    </div>
+
+    <!-- WayForPay payment widget (loaded from WayForPay's own domain; card fields never touch this site) -->
+    <script src="https://secure.wayforpay.com/server/pay-widget.js"></script>
+
+    <script>
+        let currentLang = 'ru';
+        let selectedService = '';
+        let selectedPlan = '';
+
+        const PLAN_PRICES = { single: 2000, package4: 7600 };
+        const PLAN_LABELS = {
+            ru: { single: 'Разовая сессия', package4: 'Пакет из 4 сессий' },
+            ua: { single: 'Разова сесія', package4: 'Пакет із 4 сесій' },
+            en: { single: 'Single session', package4: '4-session package' }
+        };
+        const SERVICE_NAMES = {
+            ru: { consulting: 'Психологическое консультирование', therapy: 'Психотерапия', parenting: 'Консультирование для родителей' },
+            ua: { consulting: 'Психологічне консультування', therapy: 'Психотерапія', parenting: 'Консультування для батьків' },
+            en: { consulting: 'Psychological Counselling', therapy: 'Psychotherapy', parenting: 'Parental Counselling' }
+        };
+        const ERROR_MESSAGES = {
+            ru: {
+                missingFields: 'Пожалуйста, заполните имя и контакт.',
+                missingService: 'Пожалуйста, выберите формат работы.',
+                missingPlan: 'Пожалуйста, выберите тариф.',
+                missingConsent: 'Пожалуйста, ознакомьтесь с информированным согласием.',
+                paymentFailed: 'Не удалось начать оплату. Попробуйте ещё раз или напишите в Telegram: @natalyakonuhova',
+                declined: 'Платёж не был проведён. Попробуйте другую карту или напишите в Telegram: @natalyakonuhova'
+            },
+            ua: {
+                missingFields: "Будь ласка, заповніть ім'я та контакт.",
+                missingService: 'Будь ласка, оберіть формат роботи.',
+                missingPlan: 'Будь ласка, оберіть тариф.',
+                missingConsent: 'Будь ласка, ознайомтеся з інформованою згодою.',
+                paymentFailed: 'Не вдалося розпочати оплату. Спробуйте ще раз або напишіть у Telegram: @natalyakonuhova',
+                declined: 'Платіж не було проведено. Спробуйте іншу картку або напишіть у Telegram: @natalyakonuhova'
+            },
+            en: {
+                missingFields: 'Please fill in your name and contact.',
+                missingService: 'Please choose a format.',
+                missingPlan: 'Please choose a plan.',
+                missingConsent: 'Please read the informed consent.',
+                paymentFailed: 'Could not start the payment. Please try again or message Telegram: @natalyakonuhova',
+                declined: 'The payment was not completed. Try another card or message Telegram: @natalyakonuhova'
+            }
+        };
+
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+            document.querySelectorAll('.t').forEach(el => {
+                const val = el.getAttribute('data-' + lang);
+                if (val !== null) el.innerHTML = val;
+            });
+            const logos = document.querySelectorAll('.nav-logo, .footer-brand');
+            logos.forEach(l => {
+                if (lang === 'ua') l.textContent = 'Наталія Конюхова';
+                else if (lang === 'en') l.textContent = 'Natalya Konyukhova';
+                else l.textContent = 'Наталья Конюхова';
+            });
+            updateAmountSummary();
+        }
+
+        function selectService(el, val) {
+            document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedService = val;
+            const planGroup = document.getElementById('plan-group');
+            const amountSummary = document.getElementById('amount-summary');
+            const submitLabel = document.getElementById('submit-btn-label');
+            if (val === 'waitlist') {
+                planGroup.style.display = 'none';
+                amountSummary.style.display = 'none';
+                selectedPlan = '';
+                document.querySelectorAll('.plan-option').forEach(o => o.classList.remove('selected'));
+                submitLabel.setAttribute('data-ru', 'Встать в лист ожидания');
+                submitLabel.setAttribute('data-ua', 'Стати до листа очікування');
+                submitLabel.setAttribute('data-en', 'Join waitlist');
+            } else {
+                planGroup.style.display = 'block';
+                submitLabel.setAttribute('data-ru', 'Оставить заявку');
+                submitLabel.setAttribute('data-ua', 'Залишити заявку');
+                submitLabel.setAttribute('data-en', 'Send application');
+            }
+            setLang(currentLang);
+        }
+
+        function selectPlan(el, val) {
+            document.querySelectorAll('.plan-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedPlan = val;
+            updateAmountSummary();
+        }
+
+        function updateAmountSummary() {
+            const box = document.getElementById('amount-summary');
+            const valEl = document.getElementById('amount-value');
+            const submitLabel = document.getElementById('submit-btn-label');
+            if (selectedPlan && selectedService !== 'waitlist') {
+                box.style.display = 'flex';
+                valEl.textContent = PLAN_PRICES[selectedPlan].toLocaleString('uk-UA') + ' ₴';
+                const payLabel = {
+                    ru: `Оплатить и записаться — ${PLAN_PRICES[selectedPlan].toLocaleString('ru-RU')} ₴`,
+                    ua: `Оплатити і записатись — ${PLAN_PRICES[selectedPlan].toLocaleString('uk-UA')} ₴`,
+                    en: `Pay & book — ${PLAN_PRICES[selectedPlan].toLocaleString('en-US')} UAH`
+                };
+                submitLabel.setAttribute('data-ru', payLabel.ru);
+                submitLabel.setAttribute('data-ua', payLabel.ua);
+                submitLabel.setAttribute('data-en', payLabel.en);
+                submitLabel.innerHTML = payLabel[currentLang];
+            } else if (selectedService !== 'waitlist') {
+                box.style.display = 'none';
+            }
+        }
+
+        // Pre-select a plan/service when arriving from a pricing card or the waitlist banner
+        function preselectPlan(planOrWaitlist) {
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            if (planOrWaitlist === 'waitlist') {
+                const opt = [...document.querySelectorAll('.service-option')].find(o => o.getAttribute('onclick').includes("'waitlist'"));
+                if (opt) selectService(opt, 'waitlist');
+                return;
+            }
+            const opt = [...document.querySelectorAll('.plan-option')].find(o => o.getAttribute('onclick').includes(`'${planOrWaitlist}'`));
+            if (opt) selectPlan(opt, planOrWaitlist);
+            if (!selectedService) {
+                const consultOpt = [...document.querySelectorAll('.service-option')].find(o => o.getAttribute('onclick').includes("'consulting'"));
+                if (consultOpt) selectService(consultOpt, 'consulting');
+            }
+        }
+
+        function showError(msg) {
+            const box = document.getElementById('form-error');
+            box.textContent = msg;
+            box.style.display = 'block';
+        }
+
+        function clearError() {
+            document.getElementById('form-error').style.display = 'none';
+        }
+
+        function setSubmitting(isSubmitting) {
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = isSubmitting;
+        }
+
+        async function submitForm() {
+            clearError();
+            const errs = ERROR_MESSAGES[currentLang];
+            const name = document.getElementById('fname').value.trim();
+            const contact = document.getElementById('fcontact').value.trim();
+            const email = document.getElementById('femail').value.trim();
+            const message = document.getElementById('fmessage').value.trim();
+            const consent = document.getElementById('consent-check').checked;
+
+            if (!name || !contact) { showError(errs.missingFields); return; }
+            if (!selectedService) { showError(errs.missingService); return; }
+            if (selectedService !== 'waitlist' && !selectedPlan) { showError(errs.missingPlan); return; }
+            if (!consent) { showError(errs.missingConsent); return; }
+
+            // Waitlist / no-payment path — submit as a lead only.
+            if (selectedService === 'waitlist') {
+                setSubmitting(true);
+                try {
+                    await fetch('/api/submit-lead', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, contact, email, message, service: 'waitlist', lang: currentLang })
+                    });
+                } catch (e) {
+                    // Non-fatal: the visitor still sees a success state; the site owner should also
+                    // monitor Telegram/email directly in case the request could not be logged.
+                    console.error('submit-lead failed', e);
+                }
+                setSubmitting(false);
+                showBookingSuccess();
+                return;
+            }
+
+            // Paid booking path — ask our own server for a signed WayForPay payment request.
+            setSubmitting(true);
+            try {
+                const res = await fetch('/api/create-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        service: selectedService,
+                        plan: selectedPlan,
+                        clientName: name,
+                        clientContact: contact,
+                        clientEmail: email,
+                        message,
+                        lang: currentLang
+                    })
+                });
+                if (!res.ok) throw new Error('create-payment failed: ' + res.status);
+                const payment = await res.json();
+
+                const wayforpay = new Wayforpay();
+                wayforpay.run(payment, function (response) {
+                    // Approved
+                    showBookingSuccess();
+                }, function (response) {
+                    // Declined
+                    setSubmitting(false);
+                    showError(errs.declined);
+                }, function (response) {
+                    // Pending / in processing — treat as provisional success; final status confirmed
+                    // server-side via the WayForPay webhook (see /api/wayforpay-callback.js).
+                    showBookingSuccess();
+                });
+            } catch (e) {
+                console.error(e);
+                setSubmitting(false);
+                showError(errs.paymentFailed);
+            }
+        }
+
+        function showBookingSuccess() {
+            document.getElementById('form-wrap').style.display = 'none';
+            document.getElementById('form-success').style.display = 'block';
+            document.querySelectorAll('#form-success .t').forEach(el => {
+                const val = el.getAttribute('data-' + currentLang);
+                if (val) el.innerHTML = val;
+            });
+        }
+
+        function openPrivacy(e) {
+            e.preventDefault();
+            document.getElementById('privacy-modal').classList.add('open');
+        }
+
+        function closePrivacy(e) {
+            if (e.target === document.getElementById('privacy-modal')) {
+                document.getElementById('privacy-modal').classList.remove('open');
+            }
+        }
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-q').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        // Reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Nav scroll shadow
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(45,74,62,0.08)' : 'none';
+        });
+
+        // Init
+        document.getElementById('plan-group').style.display = 'none';
+        setLang('ru');
+    </script>
+</body>
+
+</html>
